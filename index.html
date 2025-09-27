@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M1_003_Les pourcentages</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Bleu nuit */
+            color: #F3EFEA; /* Crème */
+        }
+        .infographic-card {
+            background-color: #1E293B; /* Bleu foncé */
+            border: 1px solid #334155;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: #334155;
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .rule-box {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-purple { border-color: #8b5cf6; }
+        .text-purple { color: #8b5cf6; }
+        .border-pink { border-color: #ec4899; }
+        .text-pink { color: #ec4899; }
+        .formula {
+            font-family: monospace;
+            background-color: #334155;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9em;
+            color: #E2E8F0;
+        }
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: #334155;
+            color: #cbd5e1;
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: #0F172A;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: #1E293B;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .feedback-correct { color: #22c55e; }
+        .feedback-incorrect { color: #ef4444; }
+        .action-button {
+            background-color: #8b5cf6;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .action-button:hover {
+            background-color: #a78bfa;
+        }
+        .sim-input {
+             width: 100%;
+             background-color: #334155;
+             border: 1px solid #475569;
+             border-radius: 0.5rem;
+             padding: 0.5rem;
+             text-align: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Les Pourcentages</h1>
+            <p class="text-lg text-slate-400 mt-2">Un outil interactif pour tout comprendre</p>
+        </header>
+
+        <div class="space-y-6">
+
+             <!-- Section 0: Introduction -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">💡</div>
+                        <h2 class="text-xl font-semibold text-slate-300">Synthèse et Objectifs</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <p class="text-slate-300 pt-4">Les pourcentages sont partout : soldes, TVA, statistiques, prêts bancaires... Cette infographie interactive est votre alliée pour maîtriser leur application. Vous y trouverez des simulateurs et des quiz pour vous exercer à calculer des augmentations, des réductions et à déterminer des taux, en transformant la théorie en compétence pratique.</p>
+                </div>
+            </div>
+
+            <!-- Section 1: Appliquer un Pourcentage -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🎯</div>
+                        <h2 class="text-xl font-semibold text-purple-400">Appliquer un Pourcentage</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #8b5cf6;" onclick="showPanel(event, 'app-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'app-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'app-quiz')">Quiz</button>
+                    </div>
+
+                    <div id="app-rules" class="tab-panel active">
+                        <p class="text-slate-300">Appliquer un pourcentage à une valeur, c'est calculer une portion de cette valeur. La méthode varie légèrement pour une augmentation ou une diminution.</p>
+                        <div class="rule-box border-purple">
+                            <h3 class="rule-title text-purple-300">Calcul Direct</h3>
+                            <p class="text-slate-300">Pour calculer <span class="formula">t%</span> d'une valeur <span class="formula">V</span>, on fait : <span class="formula">V * (t / 100)</span>.</p>
+                        </div>
+                        <div class="rule-box border-purple">
+                            <h3 class="rule-title text-purple-300">Augmentation & Diminution</h3>
+                            <p class="text-slate-300">Pour augmenter <span class="formula">V</span> de <span class="formula">t%</span>, on calcule : <span class="formula">V * (1 + t / 100)</span>.</p>
+                             <p class="text-slate-300 mt-2">Pour diminuer <span class="formula">V</span> de <span class="formula">t%</span>, on calcule : <span class="formula">V * (1 - t / 100)</span>.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="app-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Calculateur d'Augmentation/Diminution</h3>
+                        <div class="rule-box border-purple">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label>Valeur initiale</label><input type="number" id="val-initiale" class="sim-input" value="200"></div>
+                                <div><label>Pourcentage (%)</label><input type="number" id="val-percent" class="sim-input" value="25"></div>
+                            </div>
+                             <div class="mt-4 space-x-2">
+                                <button class="action-button" onclick="calculateVariation('increase')">Augmenter</button>
+                                <button class="action-button" onclick="calculateVariation('decrease')">Diminuer</button>
+                             </div>
+                             <p class="mt-4 text-lg font-bold">Résultat : <span id="val-result" class="text-purple-400"></span></p>
+                        </div>
+                    </div>
+
+                    <div id="app-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. 30% de 150€, ça fait combien ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-app" value="a"> 45€</label>
+                                <label><input type="radio" name="q1-app" value="b"> 50€</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Un prix de 80€ augmente de 10%. Quel est le nouveau prix ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-app" value="a"> 88€</label>
+                                <label><input type="radio" name="q2-app" value="b"> 8€</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Un article à 50€ est soldé à -40%. Quel est son prix final ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-app" value="a"> 20€</label>
+                                <label><input type="radio" name="q3-app" value="b"> 30€</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>4. Sur 500 élèves, 15% apprennent l'allemand. Combien cela fait-il d'élèves ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-app" value="a"> 75</label>
+                                <label><input type="radio" name="q4-app" value="b"> 150</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>5. Une augmentation de 100% revient à...</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-app" value="a"> Rendre le produit gratuit</label>
+                                <label><input type="radio" name="q5-app" value="b"> Doubler le prix</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-app', 'answer': 'a'},{'name': 'q2-app', 'answer': 'a'},{'name': 'q3-app', 'answer': 'b'},{'name': 'q4-app', 'answer': 'a'},{'name': 'q5-app', 'answer': 'b'}])">Vérifier mes réponses</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Déterminer un Pourcentage -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                         <div class="text-3xl">📈</div>
+                        <h2 class="text-xl font-semibold text-pink-400">Déterminer un Pourcentage</h2>
+                    </div>
+                     <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: #ec4899;" onclick="showPanel(event, 'det-rules')">Règles</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'det-simulator')">Simulateur</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'det-quiz')">Quiz</button>
+                    </div>
+                    
+                    <div id="det-rules" class="tab-panel active">
+                         <p class="text-slate-300">Déterminer un pourcentage, c'est trouver le rapport entre une partie et un tout, ou calculer l'évolution entre deux valeurs.</p>
+                        <div class="rule-box border-pink">
+                            <h3 class="rule-title text-pink-300">Pourcentage d'une Valeur</h3>
+                            <p class="text-slate-300">Pour savoir quel pourcentage représente une valeur <span class="formula">Partie</span> par rapport à une valeur <span class="formula">Tout</span>, on fait : <span class="formula">(Partie / Tout) * 100</span>.</p>
+                        </div>
+                         <div class="rule-box border-pink">
+                            <h3 class="rule-title text-pink-300">Taux d'Évolution</h3>
+                            <p class="text-slate-300">Pour trouver le pourcentage d'évolution entre une <span class="formula">Valeur Initiale (VI)</span> et une <span class="formula">Valeur Finale (VF)</span>, on calcule : <span class="formula">((VF - VI) / VI) * 100</span>. Un résultat positif est une hausse, un négatif est une baisse.</p>
+                        </div>
+                    </div>
+                    <div id="det-simulator" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Calculateur de Taux d'Évolution</h3>
+                        <div class="rule-box border-pink">
+                           <div class="grid grid-cols-2 gap-4">
+                                <div><label>Valeur initiale</label><input type="number" id="evol-initiale" class="sim-input" value="150"></div>
+                                <div><label>Valeur finale</label><input type="number" id="evol-finale" class="sim-input" value="180"></div>
+                            </div>
+                           <button class="action-button mt-4" onclick="calculateEvolution()">Calculer le taux</button>
+                           <p class="mt-4 text-lg font-bold">Résultat : <span id="evol-result" class="text-pink-400"></span></p>
+                        </div>
+                    </div>
+                    <div id="det-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Sur 40 élèves, 10 sont absents. Quel est le pourcentage d'absents ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-det" value="a"> 25%</label>
+                                <label><input type="radio" name="q1-det" value="b"> 40%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. Un prix passe de 200€ à 250€. Quel est le pourcentage d'augmentation ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-det" value="a"> 20%</label>
+                                <label><input type="radio" name="q2-det" value="b"> 25%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Une action en bourse passe de 50€ à 40€. Quel est le pourcentage de diminution ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-det" value="a"> -20%</label>
+                                <label><input type="radio" name="q3-det" value="b"> -25%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>4. Dans une classe de 25, il y a 15 filles. Quel est le pourcentage de filles ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q4-det" value="a"> 60%</label>
+                                <label><input type="radio" name="q4-det" value="b"> 15%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>5. Un loyer était de 500€. Après augmentation, il est de 525€. Quel est le taux d'augmentation ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q5-det" value="a"> 25%</label>
+                                <label><input type="radio" name="q5-det" value="b"> 5%</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button" onclick="checkQuiz(this, [{'name': 'q1-det', 'answer': 'a'},{'name': 'q2-det', 'answer': 'b'},{'name': 'q3-det', 'answer': 'a'},{'name': 'q4-det', 'answer': 'a'},{'name': 'q5-det', 'answer': 'b'}])">Vérifier mes réponses</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                item.style.maxHeight = null;
+                item.classList.remove('open');
+                item.previousElementSibling.querySelector('.icon').classList.remove('open');
+            });
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = '#334155';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'app': '#8b5cf6', 'det': '#ec4899'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function calculateVariation(type) {
+            const valeur = parseFloat(document.getElementById('val-initiale').value);
+            const percent = parseFloat(document.getElementById('val-percent').value);
+            const resultSpan = document.getElementById('val-result');
+
+            if(isNaN(valeur) || isNaN(percent)) {
+                resultSpan.textContent = "Erreur";
+                return;
+            }
+
+            let result;
+            if (type === 'increase') {
+                result = valeur * (1 + percent / 100);
+            } else {
+                result = valeur * (1 - percent / 100);
+            }
+            resultSpan.textContent = result.toFixed(2).replace('.00', '');
+        }
+
+        function calculateEvolution() {
+            const vInit = parseFloat(document.getElementById('evol-initiale').value);
+            const vFinal = parseFloat(document.getElementById('evol-finale').value);
+            const resultSpan = document.getElementById('evol-result');
+            
+            if(isNaN(vInit) || isNaN(vFinal) || vInit === 0) {
+                resultSpan.textContent = "Erreur";
+                return;
+            }
+
+            const evolution = ((vFinal - vInit) / vInit) * 100;
+            const prefix = evolution >= 0 ? '+' : '';
+            resultSpan.textContent = `${prefix}${evolution.toFixed(2).replace('.00', '')}%`;
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. Essayez encore !';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
